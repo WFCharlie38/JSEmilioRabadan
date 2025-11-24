@@ -166,16 +166,29 @@
         function generarInformacionProductos() {
             for (let producto of productos) {
                 const img = document.getElementById("img-" + producto.id);
-                if (img) {
+                const informacion = document.getElementById("informacion-" + producto.id);
+
+                if (img && informacion) {
                     img.addEventListener("click", () => {
-                        mostrarInformacion(producto.nombre, producto.id, producto.precio, producto.descripcion);
+                        if (informacion.style.display === "block") {
+                            informacion.style.display = "none";
+                        } else {
+                            mostrarInformacion(informacion,producto.nombre, producto.id, producto.precio, producto.descripcion);
+                        }
                     });
                 }
             }
         }
 
-        function mostrarInformacion(nombre, id, precio, descripcion) {
-            alert("nombre = " + nombre + " id = " + id + " precio = " + precio + " descripcion = " + descripcion);
+        function mostrarInformacion(informacion, nombre, id, precio, descripcion) {  
+            informacion.style.display = "block";
+            let texto = `
+            <p>ID = ${id}</p>
+            <p>Nombre = ${nombre}</p>
+            <p>Precio = ${precio}</p>
+            <p>Descripción = ${descripcion}</p>
+            `;
+            informacion.innerHTML = texto;
         }
 
         aparecerFormulario.addEventListener("click", mostrarFormulario);
@@ -260,6 +273,10 @@
                 error = true;
                 mostrarError(precio_elemento, "Precio es un campo obligatorio");
             }
+            else if (precio <= 0) {
+                error = true;
+                mostrarError(precio_elemento, "Precio debe ser mayor que 0");
+            }
             if (!imagen) {
                 error = true;
                 mostrarError(imagen_elemento, "Imagen es un campo obligatorio");
@@ -282,6 +299,7 @@
                 tabla += `
                     <div class="item">
                         <img src="${producto.imagen}" id="img-${producto.id}" alt="${producto.nombre}">
+                        <div id="informacion-${producto.id}" class="informacion_imagen"></div>
                     </div>
                 `;
             }
