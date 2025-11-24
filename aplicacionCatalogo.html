@@ -64,6 +64,14 @@
             margin-bottom: 8px;
         }
 
+        input::placeholder {
+            color: red;
+        }
+
+        .input-error {
+            border: 2px solid red !important;
+        }
+
         #productos label {
             text-align: left;
             font-size: 14px;
@@ -193,24 +201,29 @@
             const agregar = document.getElementById("agregar");
 
             agregar.addEventListener("click", () => {
-                const nombre = document.getElementById("nombre").value;
-                const descripcion = document.getElementById("descripcion").value;
-                const precio = document.getElementById("precio").value;
-                const imagen = document.getElementById("imagen").files[0];
+                const id_elemento = document.getElementById("id");
+                const nombre_elemento = document.getElementById("nombre");
+                const descripcion_elemento = document.getElementById("descripcion");
+                const precio_elemento = document.getElementById("precio");
+                const imagen_elemento = document.getElementById("imagen");
 
-                if (!imagen) {
-                    alert("Debes seleccionar una imagen");
+                let id = id_elemento.value;
+                const nombre = nombre_elemento.value;
+                const descripcion = descripcion_elemento.value;
+                const precio = precio_elemento.value;
+                const imagen = imagen_elemento.files[0];
+                const error = comprobarDatos(id, id_elemento, nombre, nombre_elemento, descripcion, descripcion_elemento, 
+                                            precio, precio_elemento, imagen, imagen_elemento);
+
+                if (error) {
                     return;
-                }
-
-                const urlImagen = URL.createObjectURL(imagen);
-                const error = comprobarDatos(nombre, descripcion, precio);
-
-                if (error !== "") {
-                    alert(error);
                 } else {
+                    const urlImagen = URL.createObjectURL(imagen);
+                    if (!id) {
+                        id = String(cantidad++);
+                    }
                     const producto = {
-                        id: cantidad++,
+                        id,
                         nombre,
                         descripcion,
                         precio,
@@ -226,12 +239,39 @@
             });
         }
 
-        function comprobarDatos(nombre, descripcion, precio) {
-            let error = "";
-            if (nombre === "") error += "Nombre es un campo necesario\n";
-            if (descripcion === "") error += "Descripción es un campo necesario\n";
-            if (precio === "") error += "Precio es un campo necesario\n";
+        function comprobarDatos(id, id_elemento, nombre, nombre_elemento, descripcion, descripcion_elemento, 
+                                precio, precio_elemento, imagen, imagen_elemento) {
+            let error = false;
+            for (let producto of productos) {
+                if (id === producto.id) {
+                    error = true;
+                    mostrarError(id_elemento, "Id duplicada, ingrese una id diferente");
+                } 
+            }
+            if (!nombre) {
+                error = true;
+                mostrarError(nombre_elemento,"Nombre es un campo obligatorio");
+            }
+            if (!descripcion) {
+                error = true;
+                mostrarError(descripcion_elemento,"Descripción es un campo obligatorio");
+            }
+            if (!precio) {
+                error = true;
+                mostrarError(precio_elemento, "Precio es un campo obligatorio");
+            }
+            if (!imagen) {
+                error = true;
+                mostrarError(imagen_elemento, "Imagen es un campo obligatorio");
+            }
+            
             return error;
+        }
+
+        function mostrarError(elemento, error) {
+            elemento.classList.add("input-error");
+            elemento.value = "";
+            elemento.placeholder = error;
         }
 
         function mostrarTabla() {
