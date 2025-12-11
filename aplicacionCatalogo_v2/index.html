@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Catálogo para productos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Catálogo para productos</h1>
+  <button id="aparecerFormulario" type="button">Añadir Producto</button>
+
+  <br><br>
+  <div id="cantidadProductos">Cantidad = 0</div>
+
+  <div id="contenedorPrincipal" style="display:flex; gap:20px; margin-top:12px;">
+    <div id="formulario" style="min-width:320px;"></div>
+    <div id="tablaProductos" style="flex:1;"></div>
+  </div>
+
+  <div id="mostrarInformacionProducto"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
